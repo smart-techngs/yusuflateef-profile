@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yusuf Lateef Adewumi</title>
+<meta name="description" content="Senior Software Engineer and Engineering Team Lead - .NET, microservices and enterprise financial systems. Lagos, Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the page is an engineering drawing sheet - framed, gridded, sections numbered like sheets, a title block at the top. */
+:root {
+  --paper: #f3f6f8;
+  --sheet: #fbfcfd;
+  --ink: #0f1b2d;
+  --ink-2: #44546a;
+  --rule: #cfd8e2;
+  --grid: rgba(15, 27, 45, 0.045);
+  --copper: #b04e22;
+  --copper-soft: #f3e2d8;
+  --trace: #1d6f6a;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #08111d; --sheet: #0c1726; --ink: #e5edf6; --ink-2: #9fb0c4; --rule: #23344a;
+    --grid: rgba(150, 190, 230, 0.06); --copper: #e58a5a; --copper-soft: #3a2116; --trace: #5cc2b8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #08111d; --sheet: #0c1726; --ink: #e5edf6; --ink-2: #9fb0c4; --rule: #23344a;
+  --grid: rgba(150, 190, 230, 0.06); --copper: #e58a5a; --copper-soft: #3a2116; --trace: #5cc2b8; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
+
+.sheet {
+  max-width: 1120px; margin: 0 auto; background-color: var(--sheet);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--ink); outline: 4px double var(--rule); outline-offset: 6px;
+  position: relative;
+}
+.sheet::before, .sheet::after {  /* drawing-sheet zone ticks */
+  content: ""; position: absolute; left: 0; right: 0; height: 6px; pointer-events: none;
+  background-image: linear-gradient(90deg, var(--ink) 1px, transparent 1px); background-size: 12.5% 100%; opacity: .35;
+}
+.sheet::before { top: 0; } .sheet::after { bottom: 0; }
+.inner { padding: clamp(22px, 5vw, 56px); display: grid; gap: clamp(48px, 7vw, 84px); }
+
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.eyebrow { color: var(--copper); display: flex; gap: 10px; align-items: center; margin: 0 0 18px; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--copper); }
+h1 {
+  font-family: var(--display); font-stretch: 72%; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(48px, 9vw, 104px); line-height: .9; letter-spacing: -.01em; margin: 0; text-wrap: balance;
+}
+h1 .thin { font-weight: 500; color: var(--ink-2); display: block; font-size: .5em; letter-spacing: .02em; margin-top: 10px; }
+.role { font-family: var(--display); font-stretch: 95%; font-weight: 600; font-size: clamp(19px, 2.4vw, 24px); margin: 22px 0 14px; line-height: 1.3; }
+.lede { max-width: 62ch; color: var(--ink-2); margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink);
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--ink); color: var(--sheet); }
+.btn.primary { background: var(--copper); border-color: var(--copper); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); background: var(--copper); }
+.btn svg { width: 15px; height: 15px; }
+
+/* title block (like the panel on every drawing sheet) */
+.titleblock { border: 1.5px solid var(--ink); font-family: var(--mono); font-size: 11.5px; background: var(--sheet); }
+.titleblock div { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--rule); }
+.titleblock div:last-child { border-bottom: 0; }
+.titleblock span { padding: 7px 10px; }
+.titleblock span:first-child { color: var(--ink-2); border-right: 1px solid var(--rule); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; }
+.titleblock .big { grid-template-columns: 1fr; text-align: center; padding: 12px 8px 10px; }
+.titleblock .big b { font-family: var(--display); font-stretch: 75%; font-size: 38px; line-height: 1; display: block; font-weight: 800; }
+.titleblock .big small { color: var(--ink-2); letter-spacing: .1em; }
+
+/* ---------- numbers ---------- */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.fig { padding: 20px 18px 18px; border-right: 1px solid var(--rule); }
+.fig:last-child { border-right: 0; }
+.fig b { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(40px, 5vw, 58px); line-height: 1; color: var(--copper); font-variant-numeric: tabular-nums; }
+.fig p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+/* ---------- sections ---------- */
+section { display: grid; gap: 26px; scroll-margin-top: 20px; }
+.sec-head { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 18px; align-items: baseline; border-top: 1px solid var(--ink); padding-top: 14px; }
+.sheetno { font-family: var(--mono); font-size: 12px; color: var(--copper); letter-spacing: .08em; }
+h2 { font-family: var(--display); font-stretch: 78%; font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 4.4vw, 46px); line-height: 1; margin: 0; letter-spacing: .005em; text-wrap: balance; }
+h2 + p { margin: 10px 0 0; color: var(--ink-2); max-width: 64ch; }
+.body { padding-left: 110px; }
+h3 { font-family: var(--display); font-stretch: 95%; font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0; }
+
+/* experience */
+.jobs { display: grid; gap: 0; border-left: 2px solid var(--trace); }
+.job { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 4px 0 30px 26px; position: relative; }
+.job::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border: 2px solid var(--trace); background: var(--sheet); border-radius: 50%; }
+.job:first-child::before { background: var(--trace); }
+.job:last-child { padding-bottom: 4px; }
+.when { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.org { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--trace); margin: 4px 0 10px; text-transform: uppercase; }
+ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+ul.ticks li { padding-left: 20px; position: relative; color: var(--ink-2); }
+ul.ticks li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 9px; height: 1.5px; background: var(--copper); }
+ul.ticks strong { color: var(--ink); font-weight: 600; }
+
+/* engagements */
+.clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.client { padding: 18px 18px 20px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.client .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--copper); text-transform: uppercase; }
+.client h3 { font-size: 18px; margin: 6px 0 6px; }
+.client p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+
+/* featured build */
+.feature { border: 1.5px solid var(--ink); background: var(--sheet); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.feature > div { padding: clamp(20px, 3vw, 34px); min-width: 0; }
+.feature > div + div { border-left: 1px solid var(--rule); }
+.feature h3 { font-size: clamp(30px, 3.6vw, 40px); font-stretch: 78%; font-weight: 800; text-transform: uppercase; }
+.feature .sub { font-family: var(--mono); font-size: 12.5px; color: var(--trace); margin: 6px 0 16px; letter-spacing: .03em; }
+.feature p { color: var(--ink-2); margin: 0 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.chip { font-family: var(--mono); font-size: 11.5px; padding: 4px 8px; border: 1px solid var(--rule); color: var(--ink); background: var(--paper); }
+.pipeline { display: grid; gap: 0; counter-reset: stage; }
+.stage { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; position: relative; padding-bottom: 16px; }
+.stage:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 34px; bottom: 2px; width: 2px; background: repeating-linear-gradient(var(--copper) 0 5px, transparent 5px 9px); }
+.stage .n { counter-increment: stage; width: 40px; height: 34px; border: 1.5px solid var(--copper); display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--copper); background: var(--sheet); }
+.stage .n::before { content: counter(stage, decimal-leading-zero); }
+.stage b { font-family: var(--display); font-stretch: 95%; font-size: 16px; display: block; line-height: 1.2; margin-top: 2px; }
+.stage span { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; display: block; }
+.out { margin-top: 6px; padding: 12px 14px; border: 1px dashed var(--copper); background: var(--copper-soft); font-size: 14px; }
+.out b { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--copper); display: block; margin-bottom: 4px; text-transform: uppercase; }
+
+/* engineering practice */
+.practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; }
+.projects { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.proj b { font-weight: 600; }
+.proj span { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); letter-spacing: .05em; text-transform: uppercase; text-align: right; }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px 30px; }
+.skill h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--copper); margin-bottom: 8px; }
+.skill p { margin: 0; font-size: 15px; }
+
+/* education */
+.edu { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 34px; }
+.edu p { margin: 6px 0 0; color: var(--ink-2); }
+
+/* contact */
+.contact { border: 1.5px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding: clamp(22px, 4vw, 40px); align-items: center; background: var(--ink); color: var(--sheet); }
+.contact h2 { color: var(--sheet); }
+.contact p { color: color-mix(in srgb, var(--sheet) 72%, transparent); margin: 10px 0 0; max-width: 54ch; }
+.lines { display: grid; gap: 8px; font-family: var(--mono); font-size: 14px; }
+.line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.line .k { color: var(--copper); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; width: 72px; }
+.line a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--sheet) 35%, transparent); }
+.line a:hover { border-bottom-color: var(--copper); }
+.copy { font-family: var(--mono); font-size: 11px; background: transparent; color: var(--sheet); border: 1px solid color-mix(in srgb, var(--sheet) 40%, transparent); padding: 3px 7px; cursor: pointer; }
+.copy:hover { border-color: var(--copper); color: var(--copper); }
+
+footer { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 14px; }
+
+/* entrance: visible at rest, gentle rise when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; }
+  @keyframes rise { from { transform: translateY(10px); opacity: .001; } to { transform: none; opacity: 1; } }
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .titleblock { max-width: 360px; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fig:nth-child(2) { border-right: 0; }
+  .fig:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .body { padding-left: 0; }
+  .feature, .practice, .edu { grid-template-columns: minmax(0, 1fr); }
+  .feature > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .job { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-left: 20px; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .fig { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .fig:last-child { border-bottom: 0; }
+  .sheet { outline-offset: 3px; }
+}
+</style>
+<meta property="og:title" content="Yusuf Lateef Adewumi - Senior Software Engineer">
+<meta property="og:description" content="Senior Software Engineer and Engineering Team Lead - .NET, microservices and enterprise financial systems. Lagos, Nigeria.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yusuflateef.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230f1b2d%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2226%22 fill=%22%23e58a5a%22 text-anchor=%22middle%22%3EYLA%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<main class="sheet">
+  <div class="inner">
+
+    <!-- ===================== HERO ===================== -->
+    <header class="hero">
+      <div class="rise">
+        <p class="eyebrow mono">Lagos, Nigeria · Open to senior, lead &amp; CTO roles</p>
+        <h1>Yusuf Lateef<br>Adewumi<span class="thin">Engineer of systems</span></h1>
+        <p class="role">Senior Software Engineer · Engineering Team Lead · Full-stack .NET &amp; Cloud Architecture</p>
+        <p class="lede">I design, build and ship enterprise backend systems for banks and manufacturers: ERP, single sign-on, budgeting and fixed-asset platforms that run every day at Access Bank, Sterling Bank, NIBSS and the Federal Mortgage Bank of Nigeria. I trained as an electrical and electronics engineer, and I still think like one: clear interfaces, measured loads, nothing left untested.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" id="copy-email-hero" data-copy="Adewumi.yla32@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>Copy email</span>
+          </button>
+          <a class="btn" href="https://linkedin.com/in/lateef-yusuf-493661a9" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/yusuflateef" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="#experience">Experience ↓</a>
+        </div>
+      </div>
+      <aside class="titleblock rise d1" aria-label="Profile summary">
+        <div class="big"><span><b>10+</b><small>YEARS SHIPPING SOFTWARE</small></span></div>
+        <div><span>Name</span><span>Y. L. Adewumi</span></div>
+        <div><span>Discipline</span><span>Software · E&amp;E Eng.</span></div>
+        <div><span>Stack</span><span>C# / .NET · SQL Server</span></div>
+        <div><span>Current</span><span>Team Lead, Fintrak</span></div>
+        <div><span>Based</span><span>Lagos, NG (WAT)</span></div>
+        <div><span>Rev.</span><span>Nov 2026</span></div>
+      </aside>
+    </header>
+
+    <div class="figures rise d2" role="list" aria-label="Measured results">
+      <div class="fig" role="listitem"><b>25%</b><p>lower database maintenance cost after leading a migration and re-architecture</p></div>
+      <div class="fig" role="listitem"><b>20%</b><p>team productivity gain from automated unit and integration testing</p></div>
+      <div class="fig" role="listitem"><b>12</b><p>applications under one single sign-on for NIBSS (8 more for FMBN)</p></div>
+      <div class="fig" role="listitem"><b>40%</b><p>fewer data errors from automated validation at K-Solutions</p></div>
+    </div>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience">
+      <div class="sec-head">
+        <span class="sheetno">SHEET 02</span>
+        <div><h2>Experience</h2><p>Ten years from intern to team lead, mostly in enterprise financial software.</p></div>
+      </div>
+      <div class="body">
+        <div class="jobs">
+          <article class="job">
+            <div class="when">Feb 2022 – Present</div>
+            <div>
+              <h3>Software Engineering Team Lead</h3>
+              <p class="org">Fintrak Software Limited</p>
+              <ul class="ticks">
+                <li>Lead a cross-functional team through architecture, design and delivery of enterprise financial software, and set its engineering standards.</li>
+                <li>Own the end-to-end technical specification for client engagements, consistently meeting or beating deadlines.</li>
+                <li>Directed a database migration and server-side re-architecture: better performance and <strong>25% lower maintenance cost</strong>.</li>
+                <li>Introduced automated unit and integration testing across the team: <strong>20% higher productivity</strong>.</li>
+                <li>Work with clients on solution design and UI/UX: <strong>6% higher client loyalty</strong> and fewer support tickets.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Jul 2022 – Jan 2023</div>
+            <div>
+              <h3>Software Engineer · Microservices Migration</h3>
+              <p class="org">Seven-Up Bottling Company (SBC) Nigeria</p>
+              <ul class="ticks">
+                <li>Led the refactor of back-end monolith systems into containerised C# microservices.</li>
+                <li>Enforced test-driven development in agile delivery cycles.</li>
+                <li>Redesigned legacy database structures into maintainable relational models.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Sep 2020 – Sep 2022</div>
+            <div>
+              <h3>.NET Backend Developer</h3>
+              <p class="org">Outsource Global Nigeria</p>
+              <ul class="ticks">
+                <li>Built high-performance backends behind a <strong>15% rise</strong> in website traffic and conversions.</li>
+                <li>Delivered an enterprise data management system: <strong>20% better data accuracy</strong>, 15% higher departmental productivity.</li>
+                <li>Cut errors on standard delivery work by 25% with cross-functional teams.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Mar 2016 – Sep 2020</div>
+            <div>
+              <h3>Backend Developer (Intern to Developer)</h3>
+              <p class="org">K-Solutions Nigeria</p>
+              <ul class="ticks">
+                <li>Built RESTful APIs and schemas that made data retrieval <strong>25% faster</strong>.</li>
+                <li>Automated data validation that cut data errors by <strong>40%</strong>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENGAGEMENTS ===================== -->
+    <section id="engagements">
+      <div class="sec-head">
+        <span class="sheetno">SHEET 03</span>
+        <div><h2>Enterprise engagements</h2><p>Platforms I have designed, delivered and supported in production, from front end to RDLC reports to on-site installation.</p></div>
+      </div>
+      <div class="body">
+        <div class="clients">
+          <div class="client"><span class="tag">Interbank settlement</span><h3>NIBSS</h3><p>Enterprise resource planning with single sign-on across 12 applications.</p></div>
+          <div class="client"><span class="tag">Mortgage · public sector</span><h3>Federal Mortgage Bank of Nigeria</h3><p>ERP project with single sign-on across 8 applications.</p></div>
+          <div class="client"><span class="tag">Tier-1 bank</span><h3>Access Bank</h3><p>Fixed asset, procurement and enterprise budget planning.</p></div>
+          <div class="client"><span class="tag">Commercial bank</span><h3>Sterling Bank</h3><p>Enterprise budget planning and fixed asset solutions.</p></div>
+          <div class="client"><span class="tag">Mortgage bank</span><h3>AG Mortgage Bank</h3><p>Fixed asset, procurement and vendor management.</p></div>
+          <div class="client"><span class="tag">Cameroon</span><h3>National Financial Credit Bank</h3><p>Enterprise budget planning and bank reconciliation.</p></div>
+          <div class="client"><span class="tag">Manufacturing</span><h3>Seven-Up Bottling Company</h3><p>Automated inventory management, plant-automation production tracker and security checker.</p></div>
+          <div class="client"><span class="tag">On every engagement</span><h3>Full-stack delivery</h3><p>Front end, back end and RDLC reporting, plus client installation, deployment diagnostics and technical documentation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED BUILD ===================== -->
+    <section id="mepgen">
+      <div class="sec-head">
+        <span class="sheetno">SHEET 04</span>
+        <div><h2>Featured build</h2><p>Where my two disciplines meet: software that does an engineering office's drawing work.</p></div>
+      </div>
+      <div class="body">
+        <article class="feature">
+          <div>
+            <h3>MepGen X</h3>
+            <p class="sub">ASP.NET Core 8 · Clean architecture · Rules engine · Automated QA</p>
+            <p>MepGen X reads an architect's AutoCAD floor plans and produces a complete, office-standard M&amp;E drawing set: lighting, power, fire alarm, data, distribution boards and schematics, plus water supply, drainage, fire fighting and air conditioning.</p>
+            <p>It sizes circuits and cables to BS 7671, sizes pipes from loading and discharge units, and lays out sanitary, drainage and A/C equipment. It then writes native DWG and PDF sheets with the firm's own title panel. Every run ends with a quantity take-off that feeds the Bill of Engineering Measurement and Evaluation (BEME).</p>
+            <p>Used on live projects including the LASPA office and the TDD-EV Hub at Eleko, Lagos.</p>
+            <div class="chips">
+              <span class="chip">C# / .NET 8</span><span class="chip">ASP.NET Core MVC</span><span class="chip">Background jobs</span><span class="chip">Content-hash stage cache</span><span class="chip">DWG / DXF / PDF writers</span><span class="chip">73 automated tests</span><span class="chip">UI tests</span>
+            </div>
+          </div>
+          <div>
+            <p class="mono" style="margin:0 0 14px;color:var(--ink-2)">Pipeline, per drawing</p>
+            <div class="pipeline">
+              <div class="stage"><span class="n"></span><div><b>Understand</b><span>Walls, rooms, doors and fixtures read from the DWG; floors detected and named.</span></div></div>
+              <div class="stage"><span class="n"></span><div><b>Design &amp; calculate</b><span>Lighting, power, circuits, cable sizes, pipe trees, stacks, bio-digesters, A/C.</span></div></div>
+              <div class="stage"><span class="n"></span><div><b>Compose</b><span>Sheets, legends, schematics and schedules in the office layout.</span></div></div>
+              <div class="stage"><span class="n"></span><div><b>Quality gate</b><span>Automatic checks block a set with dry fixtures, crossings or overloaded boards.</span></div></div>
+              <div class="stage"><span class="n"></span><div><b>Write &amp; report</b><span>Native DWG, PDF, calculations and the BEME take-off.</span></div></div>
+            </div>
+            <div class="out"><b>Output</b>A 30-plus sheet M&amp;E set and a priced BEME from one architectural drawing.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== ENGINEERING PRACTICE ===================== -->
+    <section id="practice">
+      <div class="sec-head">
+        <span class="sheetno">SHEET 05</span>
+        <div><h2>Engineering practice</h2><p>I founded and run Smart-Tech Engineering Services Ltd (RC 8133498), an electrical and mechanical consultancy for residential and industrial buildings, with a software and training arm. It keeps me close to the users my software serves.</p></div>
+      </div>
+      <div class="body practice">
+        <div class="projects" aria-label="Selected M&amp;E projects">
+          <div class="proj"><b>TDD-EV Hub, Eleko, Lagos</b><span>Off-grid solar EV hub · E&amp;M</span></div>
+          <div class="proj"><b>LASPA office</b><span>Full M&amp;E set</span></div>
+          <div class="proj"><b>Better Life</b><span>M&amp;E design</span></div>
+          <div class="proj"><b>Lagos State Radio House</b><span>M&amp;E design</span></div>
+        </div>
+        <ul class="ticks">
+          <li><strong>Electrical:</strong> lighting, power and fire alarm layouts, distribution boards and schematics to BS 7671, off-grid solar and generator systems.</li>
+          <li><strong>Mechanical:</strong> water supply, soil and waste, micro bio-digesters, fire fighting and split A/C.</li>
+          <li><strong>Commercial:</strong> specifications, equipment schedules and BEMEs for tender.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills">
+      <div class="sec-head">
+        <span class="sheetno">SHEET 06</span>
+        <div><h2>Skills &amp; leadership</h2></div>
+      </div>
+      <div class="body skills">
+        <div class="skill"><h3>Languages</h3><p>C#, Java, JavaScript, TypeScript, SQL</p></div>
+        <div class="skill"><h3>Frameworks</h3><p>.NET / .NET Core, ASP.NET Web API, Entity Framework, Angular, RDLC reporting</p></div>
+        <div class="skill"><h3>Data</h3><p>Microsoft SQL Server, Oracle, Redis, T-SQL, relational data modelling</p></div>
+        <div class="skill"><h3>Architecture</h3><p>RESTful APIs, microservices, single sign-on and OAuth2, ERP systems, RabbitMQ, Apache Kafka</p></div>
+        <div class="skill"><h3>Cloud &amp; DevOps</h3><p>Microsoft Azure, AWS, Docker, CI/CD pipelines, Git and GitHub</p></div>
+        <div class="skill"><h3>Quality</h3><p>Test-driven development, unit and integration testing, automated data validation</p></div>
+        <div class="skill"><h3>Leadership</h3><p>Team leadership and mentoring, sprint planning and Scrum, code review and standards, stakeholder management</p></div>
+        <div class="skill"><h3>Delivery</h3><p>Technical architecture and system design, monolith-to-microservices migration, production support and incident diagnosis</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <section id="education">
+      <div class="sec-head">
+        <span class="sheetno">SHEET 07</span>
+        <div><h2>Education</h2></div>
+      </div>
+      <div class="body edu">
+        <div>
+          <h3>B.Eng., Electrical and Electronics Engineering (Hons)</h3>
+          <p>Federal University of Technology, Minna, Niger State · Second Class Honours · 2008 – 2015</p>
+        </div>
+        <ul class="ticks">
+          <li>Software Development Certificate: Front-End Development</li>
+          <li>Software Development Certificate: Back-End Development</li>
+          <li>Java Technologies Certificate of Training</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <div>
+        <h2>Let's build something reliable</h2>
+        <p>Senior and lead engineering roles, architecture reviews, or a .NET platform that needs to scale. I reply within a day.</p>
+      </div>
+      <div class="lines">
+        <div class="line"><span class="k">Email</span><span id="email-text">Adewumi.yla32@gmail.com</span><button class="copy" type="button" id="copy-email" data-copy="Adewumi.yla32@gmail.com">Copy</button></div>
+        <div class="line"><span class="k">Phone</span><span id="phone-text">+234 803 626 6786</span><button class="copy" type="button" id="copy-phone" data-copy="+2348036266786">Copy</button></div>
+        <div class="line"><span class="k">LinkedIn</span><a href="https://linkedin.com/in/lateef-yusuf-493661a9" target="_blank" rel="noopener">lateef-yusuf-493661a9</a></div>
+        <div class="line"><span class="k">GitHub</span><a href="https://github.com/yusuflateef" target="_blank" rel="noopener">yusuflateef</a></div>
+      </div>
+    </section>
+
+    <footer class="mono">
+      <span>Yusuf Lateef Adewumi · Lagos, Nigeria</span>
+      <span>Sheet 07 of 07 · Rev. Nov 2026</span>
+    </footer>
+  </div>
+</main>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var label = btn.querySelector('span') || btn;
+      var original = label.textContent;
+      function done(msg) { label.textContent = msg; setTimeout(function () { label.textContent = original; }, 1600); }
+      function fallback() {
+        var target = btn.id === 'copy-phone' ? document.getElementById('phone-text') : document.getElementById('email-text');
+        try { var r = document.createRange(); r.selectNodeContents(target); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected'); }
+        catch (e) { done(text); }
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+</script>
+
+</body>
+</html>
